@@ -1,0 +1,18 @@
+[package]
+name = "che-bello"
+version = "0.27.0"
+description = "Che Bello - Controle de Estoque"
+authors = ["Che Bello"]
+edition = "2021"
+
+[lib]
+name = "che_bello_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
