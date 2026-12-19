@@ -17,9 +17,8 @@ jobs:
 
       - name: Prepare project archive
         run: |
-          mkdir -p project
-          rm -f project/Cargo.toml project/build.rs project/tauri.conf.json project/lib.rs project/main.rs project/default.json project/index.html
-          unzip -o che-bello-tauri-project-fixed.zip -d project
+          mkdir -p "${{ runner.temp }}/project"
+          unzip -o che-bello-tauri-project-fixed.zip -d "${{ runner.temp }}/project"
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
@@ -28,7 +27,7 @@ jobs:
           java-version: 17
 
       - name: Accept Android SDK licenses and install packages
-        working-directory: project
+        working-directory: ${{ runner.temp }}/project
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --licenses
@@ -41,25 +40,25 @@ jobs:
           targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
 
       - name: Install Linux deps for Tauri CLI
-        working-directory: project
+        working-directory: ${{ runner.temp }}/project
         run: |
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
 
       - name: Install Tauri CLI v2
-        working-directory: project
+        working-directory: ${{ runner.temp }}/project
         run: cargo install tauri-cli --version "^2.0.0" --locked
 
       - name: Init Android project
-        working-directory: project
+        working-directory: ${{ runner.temp }}/project
         run: cargo tauri android init --ci
 
       - name: Build Debug APK (pronto para instalar no celular)
-        working-directory: project
+        working-directory: ${{ runner.temp }}/project
         run: cargo tauri android build --apk --debug
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: che-bello-apk
-          path: project/src-tauri/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk
+          path: ${{ runner.temp }}/project/src-tauri/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk
