@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
 
 env:
-  ANDROID_HOME: ${{ runner.temp }}/android-sdk
-  ANDROID_SDK_ROOT: ${{ runner.temp }}/android-sdk
+  ANDROID_HOME: /usr/local/lib/android/sdk
+  ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
 
 jobs:
   build-android:
