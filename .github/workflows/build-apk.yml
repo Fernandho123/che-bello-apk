@@ -15,9 +15,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Restore project layout
+      - name: Prepare project archive
         run: |
           mkdir -p project
+          rm -f project/Cargo.toml project/build.rs project/tauri.conf.json project/lib.rs project/main.rs project/default.json project/index.html
           unzip -o che-bello-tauri-project-fixed.zip -d project
 
       - name: Setup Java 17
