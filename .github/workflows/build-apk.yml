@@ -49,6 +49,18 @@ jobs:
         working-directory: ${{ runner.temp }}/project
         run: cargo install tauri-cli --version "^2.0.0" --locked
 
+      - name: Generate app icon
+        working-directory: ${{ runner.temp }}/project
+        run: |
+          cat > app-icon.svg <<'SVG'
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <rect width="512" height="512" rx="112" fill="#176B55"/>
+            <path d="M337 169a154 154 0 1 0 0 174" fill="none" stroke="#fff" stroke-width="54" stroke-linecap="round"/>
+            <circle cx="352" cy="256" r="28" fill="#F5C84C"/>
+          </svg>
+          SVG
+          cargo tauri icon app-icon.svg
+
       - name: Init Android project
         working-directory: ${{ runner.temp }}/project
         run: cargo tauri android init --ci
