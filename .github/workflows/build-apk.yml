@@ -11,9 +11,17 @@ jobs:
     env:
       ANDROID_HOME: /usr/local/lib/android/sdk
       ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+    defaults:
+      run:
+        working-directory: project
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Restore project layout
+        run: |
+          mkdir -p project
+          unzip -o che-bello-tauri-project.zip -d project
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
@@ -21,15 +29,12 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          accept-android-sdk-licenses: true
-
-      - name: Install Android NDK
+      - name: Accept Android SDK licenses and install packages
         run: |
-          sdkmanager "ndk;27.0.12077973" "platforms;android-34" "build-tools;34.0.0"
-          echo "NDK_HOME=$ANDROID_HOME/ndk/27.0.12077973" >> $GITHUB_ENV
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses
+          "$SDKMANAGER" "ndk;27.0.12077973" "platforms;android-34" "build-tools;34.0.0"
+          echo "NDK_HOME=$ANDROID_HOME/ndk/27.0.12077973" >> "$GITHUB_ENV"
 
       - name: Setup Rust + Android targets
         uses: dtolnay/rust-toolchain@stable
@@ -54,4 +59,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: che-bello-apk
-          path: src-tauri/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk
+          path: project/src-tauri/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk
