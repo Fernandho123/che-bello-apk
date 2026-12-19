@@ -18,7 +18,7 @@ jobs:
       - name: Restore project layout
         run: |
           mkdir -p project
-          unzip -o che-bello-tauri-project.zip -d project
+          unzip -o che-bello-tauri-project-fixed.zip -d project
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
